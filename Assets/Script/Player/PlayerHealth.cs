@@ -14,7 +14,12 @@ public class PlayerHealth : MonoBehaviour
 
     [Header("Damage Sound")]
     [SerializeField] private AudioSource audioSource;
+    [Tooltip("Fallback used when Damage Sounds has no assigned clips. Keeps existing scene assignments working.")]
     [SerializeField] private AudioClip damageSound;
+    [Tooltip("Drag damage recordings here. One is chosen per hit; empty slots are ignored.")]
+    [SerializeField] private AudioClip[] damageSounds = new AudioClip[0];
+    [SerializeField, Range(0f, 1f)] private float damageSoundVolume = 1f;
+    private AudioClip lastDamageSound;
 
     [Header("Game Over")]
     [Tooltip("Delay before showing GameOver screen")]
@@ -112,10 +117,7 @@ public class PlayerHealth : MonoBehaviour
         currentHealth =
             Mathf.Clamp(currentHealth, 0, maxHealth);
 
-        if (audioSource != null && damageSound != null)
-        {
-            audioSource.PlayOneShot(damageSound);
-        }
+        PlayDamageSound();
 
         if (healthUI != null)
             healthUI.UpdateHealth(currentHealth);
@@ -138,6 +140,46 @@ public class PlayerHealth : MonoBehaviour
 
         StartCoroutine(DamageCooldown());
         StartCoroutine(Blink());
+    }
+
+    private AudioClip SelectDamageSound()
+    {
+        AudioClip selected = null;
+        int candidates = 0;
+        if (damageSounds != null)
+        {
+            // Reservoir sampling: choose uniformly among assigned alternatives.
+            foreach (AudioClip clip in damageSounds)
+            {
+                if (clip == null || clip == lastDamageSound) continue;
+                candidates++;
+                if (Random.Range(0, candidates) == 0) selected = clip;
+            }
+            // A single assigned clip is still allowed to play on every hit.
+            if (selected == null)
+                foreach (AudioClip clip in damageSounds)
+                    if (clip != null) { selected = clip; break; }
+        }
+        return selected != null ? selected : damageSound;
+    }
+
+    private void PlayDamageSound()
+    {
+        AudioClip clip = SelectDamageSound();
+        if (clip == null) return;
+        if (audioSource == null)
+        {
+            // The prefab has no source assigned; use a dedicated SFX source.
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.loop = false;
+            audioSource.spatialBlend = 0f;
+            var controller = GetComponent<StarterAssets.ThirdPersonController>();
+            if (controller != null)
+                audioSource.outputAudioMixerGroup = controller.masterMixerGroup;
+        }
+        lastDamageSound = clip;
+        audioSource.PlayOneShot(clip, damageSoundVolume);
     }
 
     public void AddHealth(int amount)

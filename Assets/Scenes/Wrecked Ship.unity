@@ -8518,11 +8518,6 @@ PrefabInstance:
       addedObject: {fileID: 51975440}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: db8340f8b2fa3fd40b67e50ae416fe13, type: 3}
---- !u!1 &395863281 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1171183996619841749, guid: db8340f8b2fa3fd40b67e50ae416fe13, type: 3}
-  m_PrefabInstance: {fileID: 395863280}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &401103512
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9007,6 +9002,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5588664360341608476, guid: 8ee76b5b5f6b2cc4597eb6175a755667, type: 2}
     - target: {fileID: 3997257834617751598, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: DoubleJumpAudioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 19b38a6449a17b44bb7bd76a47d7c808, type: 3}
+    - target: {fileID: 3997257834617751598, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: FootstepAudioVolume
+      value: 0.788
+      objectReference: {fileID: 0}
+    - target: {fileID: 3997257834617751598, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
       propertyPath: InitialJumpAudioClip
       value: 
       objectReference: {fileID: 8300000, guid: 19b38a6449a17b44bb7bd76a47d7c808, type: 3}
@@ -9070,6 +9073,30 @@ PrefabInstance:
       propertyPath: tutorialProtection
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8874714531210413466, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: damageSounds.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8874714531210413466, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: 'damageSounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 18f1b88ad5340494492717a652d21953, type: 3}
+    - target: {fileID: 8874714531210413466, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: 'damageSounds.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: f5602358e45a78a4c83d4e91c2a2d921, type: 3}
+    - target: {fileID: 8874714531210413466, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: 'damageSounds.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 93012aea250e0eb4d8aa8ea0837b7159, type: 3}
+    - target: {fileID: 8874714531210413466, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: 'damageSounds.Array.data[3]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 95ae62d47cc982947bd451ffc9f4e93a, type: 3}
+    - target: {fileID: 8874714531210413466, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: 'damageSounds.Array.data[4]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 476cbaf19348a3b42a11ec343476abd1, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -17606,6 +17633,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ade5344f3f924e2787c9007fcc076f87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapLevelMusic
+--- !u!1 &982331410
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 982331411}
+  - component: {fileID: 1723802157}
+  - component: {fileID: 982331412}
+  m_Layer: 0
+  m_Name: WreckedShipWaterAmbience
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &982331411
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 982331410}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &982331412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 982331410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80b075ccf7e7482b81485f627d4e3add, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &984165231
 GameObject:
   m_ObjectHideFlags: 0
@@ -30441,6 +30513,10 @@ PrefabInstance:
       propertyPath: collectSound
       value: 
       objectReference: {fileID: 8300000, guid: 52a07a514182b784eb917fc2d42acb32, type: 3}
+    - target: {fileID: 3813877265934167272, guid: aa993952b5f68464e82050dfeb4eab9a, type: 3}
+      propertyPath: masterMixerGroup
+      value: 
+      objectReference: {fileID: 5588664360341608476, guid: 8ee76b5b5f6b2cc4597eb6175a755667, type: 2}
     - target: {fileID: 5988396742082320133, guid: aa993952b5f68464e82050dfeb4eab9a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 17.71
@@ -32395,6 +32471,8 @@ MonoBehaviour:
   masterMixerGroup: {fileID: 5588664360341608476, guid: 8ee76b5b5f6b2cc4597eb6175a755667, type: 2}
   InitialJumpAudioClip: {fileID: 0}
   InitialJumpAudioVolume: 0.7
+  DoubleJumpAudioClip: {fileID: 0}
+  DoubleJumpAudioVolume: 0.7
   WoodFootstepClips:
   - {fileID: 8300000, guid: c4d2e39baf28a3343b54986403d689f6, type: 3}
   SandFootstepClips:
@@ -35030,6 +35108,8 @@ MonoBehaviour:
   healthUI: {fileID: 0}
   audioSource: {fileID: 0}
   damageSound: {fileID: 0}
+  damageSounds: []
+  damageSoundVolume: 1
   gameOverDelay: 0.8
   debugMode: 0
   tutorialProtection: 0
@@ -35181,51 +35261,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8556898491252469030}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &982331410
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 982331411}
-  - component: {fileID: 1723802157}
-  - component: {fileID: 982331412}
-  m_Layer: 0
-  m_Name: WreckedShipWaterAmbience
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &982331411
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 982331410}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &982331412
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 982331410}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 80b075ccf7e7482b81485f627d4e3add, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
