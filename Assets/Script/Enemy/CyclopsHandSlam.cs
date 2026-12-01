@@ -67,20 +67,42 @@ public class CyclopsHandSlam : MonoBehaviour
         while (true)
         {
             // wait (and stay up while paused)
+            bool wasPaused = false;
             for (float t = 0; t < waitUp || IsPaused; t += Time.deltaTime)
+            {
+                if (IsPaused) { wasPaused = true; t = 0f; }   // full wait after the pause ends
+                hand.localPosition = Vector3.up * (raiseHeight + Mathf.Sin(Time.time * 1.3f) * 0.15f);
+                yield return null;
+            }
+            // after a pause every hand wakes together, so re-apply each hand's own offset to keep them staggered
+            for (float t = 0; wasPaused && t < startDelay; t += Time.deltaTime)
             {
                 hand.localPosition = Vector3.up * (raiseHeight + Mathf.Sin(Time.time * 1.3f) * 0.15f);
                 yield return null;
             }
 
             // telegraph: lift a little more and tremble, the shadow darkens and tightens
+            bool calmed = false;
             for (float t = 0; t < telegraph; t += Time.deltaTime)
             {
+                if (IsPaused) { calmed = true; break; }        // sheep's wool picked up mid wind-up
                 float k = t / telegraph;
                 var shake = new Vector3(Random.Range(-1f, 1f), 0, Random.Range(-1f, 1f)) * 0.06f * k;
                 hand.localPosition = Vector3.up * (raiseHeight + 0.8f * Mathf.SmoothStep(0, 1, k)) + shake;
                 SetShadow(Mathf.Lerp(0.15f, 0.6f, k), Mathf.Lerp(0.7f, 1f, k));
                 yield return null;
+            }
+            if (calmed)
+            {
+                // settle back to the resting height and go round again (waits out the pause)
+                var from = hand.localPosition;
+                for (float t = 0; t < 0.5f; t += Time.deltaTime)
+                {
+                    hand.localPosition = Vector3.Lerp(from, Vector3.up * raiseHeight, t / 0.5f);
+                    SetShadow(0.15f, 0.7f);
+                    yield return null;
+                }
+                continue;
             }
 
             // slam
