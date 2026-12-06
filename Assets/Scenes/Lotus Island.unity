@@ -13231,6 +13231,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1437178736}
     m_Modifications:
+    - target: {fileID: 3997257834617751598, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: DoubleJumpAudioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 19b38a6449a17b44bb7bd76a47d7c808, type: 3}
+    - target: {fileID: 3997257834617751598, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: FootstepAudioVolume
+      value: 0.741
+      objectReference: {fileID: 0}
+    - target: {fileID: 3997257834617751598, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: InitialJumpAudioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 19b38a6449a17b44bb7bd76a47d7c808, type: 3}
     - target: {fileID: 4646423068297328096, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
       propertyPath: m_Name
       value: Odyssey_Player
@@ -13290,7 +13302,19 @@ PrefabInstance:
     - target: {fileID: 8874714531210413466, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
       propertyPath: damageSound
       value: 
-      objectReference: {fileID: 8300000, guid: 0f242a911f7750844be914226dffd8fe, type: 3}
+      objectReference: {fileID: 8300000, guid: 93012aea250e0eb4d8aa8ea0837b7159, type: 3}
+    - target: {fileID: 8874714531210413466, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: damageSounds.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8874714531210413466, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: 'damageSounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: f5602358e45a78a4c83d4e91c2a2d921, type: 3}
+    - target: {fileID: 8874714531210413466, guid: 34cc343e6290fba41996b5006b8c5d62, type: 3}
+      propertyPath: 'damageSounds.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 476cbaf19348a3b42a11ec343476abd1, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

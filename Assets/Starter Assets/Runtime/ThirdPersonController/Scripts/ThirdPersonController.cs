@@ -38,7 +38,12 @@ namespace StarterAssets
         [Tooltip("Played on the first jump only, not the second jump.")]
         public AudioClip InitialJumpAudioClip;
         [Range(0f, 1f)] public float InitialJumpAudioVolume = 0.7f;
-        private AudioSource _initialJumpAudioSource;
+
+        [Header("Double Jump Audio")]
+        [Tooltip("Played only on the second jump. Leave empty for no double-jump sound.")]
+        public AudioClip DoubleJumpAudioClip;
+        [Range(0f, 1f)] public float DoubleJumpAudioVolume = 0.7f;
+        private AudioSource _jumpAudioSource;
 
         [Header("Surface Footstep Audio")]
         public AudioClip[] WoodFootstepClips;
@@ -346,7 +351,11 @@ namespace StarterAssets
                 _jumpCount++;
                 if (_jumpCount == 1)
                 {
-                    PlayInitialJumpSound();
+                    PlayJumpSound(InitialJumpAudioClip, InitialJumpAudioVolume);
+                }
+                else if (_jumpCount == 2)
+                {
+                    PlayJumpSound(DoubleJumpAudioClip, DoubleJumpAudioVolume);
                 }
                 Jumped?.Invoke(_jumpCount);
 
@@ -401,64 +410,70 @@ namespace StarterAssets
             _speedMultiplier = 1f;
         }
 
-        private void PlayInitialJumpSound()
+        private void PlayJumpSound(AudioClip clip, float volume)
         {
-            if (InitialJumpAudioClip == null) return;
+            if (clip == null) return;
 
             // Use a dedicated source so other player sounds keep their settings.
-            if (_initialJumpAudioSource == null)
+            if (_jumpAudioSource == null)
             {
-                _initialJumpAudioSource = gameObject.AddComponent<AudioSource>();
-                _initialJumpAudioSource.playOnAwake = false;
-                _initialJumpAudioSource.loop = false;
-                _initialJumpAudioSource.spatialBlend = 0f;
+                _jumpAudioSource = gameObject.AddComponent<AudioSource>();
+                _jumpAudioSource.playOnAwake = false;
+                _jumpAudioSource.loop = false;
+                _jumpAudioSource.spatialBlend = 0f;
             }
 
             // Assign the SFX group to Master Mixer Group in the Inspector.
-            _initialJumpAudioSource.outputAudioMixerGroup = masterMixerGroup;
-            _initialJumpAudioSource.PlayOneShot(InitialJumpAudioClip, InitialJumpAudioVolume);
+            _jumpAudioSource.outputAudioMixerGroup = masterMixerGroup;
+            _jumpAudioSource.PlayOneShot(clip, volume);
         }
+
+        private float _lastFootstepTime = -1f;
 
         private void OnFootstep(AnimationEvent animationEvent)
         {
-            if (animationEvent.animatorClipInfo.weight > 0.5f)
+            // Both walk/run blend nodes use the same clip. Deduplicate their events.
+            if (!isActiveAndEnabled || Time.timeScale <= 0f || !Grounded ||
+                _controller == null || !_controller.enabled || _input == null ||
+                _input.move.sqrMagnitude < 0.01f || _verticalVelocity > 0f ||
+                animationEvent.animatorClipInfo.weight < 0.1f ||
+                Time.time - _lastFootstepTime < 0.12f) return;
+
+            AudioClip[] clips = FootstepAudioClips;
+            Vector3 origin = transform.position + Vector3.up * 0.5f;
+            if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 3f,
+                GroundLayers, QueryTriggerInteraction.Ignore))
             {
-                AudioClip[] clipsToUse = FootstepAudioClips;
-
-                Vector3 rayOrigin = transform.position + Vector3.up * 0.5f;
-
-                if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 3f))
-                {
-                    Debug.Log("Ground: " + hit.collider.name + " / Tag: " + hit.collider.tag);
-
-                    if (hit.collider.CompareTag("Wood"))
-                    {
-                        clipsToUse = WoodFootstepClips;
-                    }
-                    else if (hit.collider.CompareTag("Sand"))
-                    {
-                        clipsToUse = SandFootstepClips;
-                    }
-                }
-
-                if (clipsToUse != null && clipsToUse.Length > 0)
-                {
-                    var index = Random.Range(0, clipsToUse.Length);
-
-                    GameObject soundObject = new GameObject("FootstepSound");
-
-                    AudioSource source = soundObject.AddComponent<AudioSource>();
-
-                    source.clip = clipsToUse[index];
-                    source.volume = FootstepAudioVolume;
-                    source.outputAudioMixerGroup = masterMixerGroup;
-                    source.spatialBlend = 0f;
-
-                    source.Play();
-
-                    Destroy(soundObject, clipsToUse[index].length);
-                }
+                if (hit.collider.CompareTag("Wood")) clips = WoodFootstepClips;
+                else if (hit.collider.CompareTag("Sand")) clips = SandFootstepClips;
             }
+            AudioClip clip = ChooseFootstep(clips);
+            if (clip == null) clip = ChooseFootstep(FootstepAudioClips);
+            if (clip == null) return;
+
+            _lastFootstepTime = Time.time;
+            GameObject soundObject = new GameObject("FootstepSound");
+            AudioSource source = soundObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.outputAudioMixerGroup = masterMixerGroup;
+            source.spatialBlend = 0f;
+            source.priority = 64;
+            source.PlayOneShot(clip, FootstepAudioVolume);
+            Destroy(soundObject, clip.length + 0.25f);
+        }
+
+        private static AudioClip ChooseFootstep(AudioClip[] clips)
+        {
+            AudioClip chosen = null;
+            int count = 0;
+            if (clips == null) return null;
+            foreach (AudioClip clip in clips)
+            {
+                if (clip == null) continue;
+                count++;
+                if (Random.Range(0, count) == 0) chosen = clip;
+            }
+            return chosen;
         }
 
         private void OnLand(AnimationEvent animationEvent)

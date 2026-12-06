@@ -781,9 +781,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameSettings
   audioMixer: {fileID: 24100000, guid: 8ee76b5b5f6b2cc4597eb6175a755667, type: 2}
   volumeSlider: {fileID: 98865362}
+  sfxSlider: {fileID: 0}
   settingsPanel: {fileID: 98865361}
   fadePanel: {fileID: 3208335672624715673, guid: 9e68ede24ab7e484bbeb3fb4d1287235, type: 3}
   fadeDuration: 0.8
+  homeScene: Map
   playerInput: {fileID: 0}
   thirdPersonController: {fileID: 0}
 --- !u!1 &631699672
@@ -1864,9 +1866,9 @@ AudioSource:
   m_GameObject: {fileID: 2081697439}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 1123091000549963913, guid: 8ee76b5b5f6b2cc4597eb6175a755667, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 2658a2802661d0242b0f244a0838ed9c, type: 3}
+  m_Resource: {fileID: 8300000, guid: 6c14ad70ea7df6a45a2dee542af11ac4, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
