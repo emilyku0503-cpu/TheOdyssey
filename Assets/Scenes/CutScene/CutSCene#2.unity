@@ -10935,6 +10935,8 @@ MonoBehaviour:
   masterMixerGroup: {fileID: 24300002, guid: b53939bd219c1dd478ddb48164a267ac, type: 2}
   InitialJumpAudioClip: {fileID: 0}
   InitialJumpAudioVolume: 0.7
+  DoubleJumpAudioClip: {fileID: 0}
+  DoubleJumpAudioVolume: 0.7
   WoodFootstepClips:
   - {fileID: 8300000, guid: c4d2e39baf28a3343b54986403d689f6, type: 3}
   SandFootstepClips:
@@ -13889,6 +13891,8 @@ MonoBehaviour:
   healthUI: {fileID: 0}
   audioSource: {fileID: 0}
   damageSound: {fileID: 0}
+  damageSounds: []
+  damageSoundVolume: 1
   gameOverDelay: 0.8
   debugMode: 0
   tutorialProtection: 0
