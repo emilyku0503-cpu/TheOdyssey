@@ -481,6 +481,18 @@ PrefabInstance:
       propertyPath: OutputAudioMixerGroup
       value: 
       objectReference: {fileID: 1123091000549963913, guid: 8ee76b5b5f6b2cc4597eb6175a755667, type: 2}
+    - target: {fileID: 5446698343791593809, guid: 56c1f82f15b93964e91629288e1e2fd0, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: f46ae6aa6e4f0e145afa91dc101fa55d, type: 2}
+    - target: {fileID: 5446698343791593809, guid: 56c1f82f15b93964e91629288e1e2fd0, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 837229644570097126, guid: f46ae6aa6e4f0e145afa91dc101fa55d, type: 2}
+    - target: {fileID: 5446698343791593809, guid: 56c1f82f15b93964e91629288e1e2fd0, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5511586221045448025, guid: 56c1f82f15b93964e91629288e1e2fd0, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

@@ -21,7 +21,7 @@ public class GameSettings : MonoBehaviour
     [Header("Fade")]
     public CanvasGroup fadePanel;
     public float fadeDuration = 0.5f;
-    public string homeScene = "Map";
+    public string mapScene = "Map";
 
     [Header("Player Control (automatically found if empty)")]
     public StarterAssetsInputs playerInput;
@@ -49,7 +49,6 @@ public class GameSettings : MonoBehaviour
             enabled = false;
             return;
         }
-        UpgradeLegacyControls();
         ConfigureSlider(volumeSlider, MusicKey);
         ConfigureSlider(sfxSlider, SfxKey);
         if (volumeSlider != null) volumeSlider.onValueChanged.AddListener(SetVolume);
@@ -213,20 +212,20 @@ public class GameSettings : MonoBehaviour
         Cursor.visible = previousCursorVisible;
     }
 
-    public void GoToHome()
+    public void GoToMap()
     {
         if (leaving) return;
-        if (!Application.CanStreamedLevelBeLoaded(homeScene))
+        if (!Application.CanStreamedLevelBeLoaded(mapScene))
         {
-            Debug.LogError("GameSettings: scene not in build list: " + homeScene, this);
+            Debug.LogError("GameSettings: scene not in build list: " + mapScene, this);
             return;
         }
         leaving = true;
         PlayerPrefs.Save();
-        StartCoroutine(GoToHomeWithFade());
+        StartCoroutine(GoToMapWithFade());
     }
 
-    private IEnumerator GoToHomeWithFade()
+    private IEnumerator GoToMapWithFade()
     {
         if (fadePanel != null)
         {
@@ -241,7 +240,7 @@ public class GameSettings : MonoBehaviour
             fadePanel.alpha = 1f;
         }
         RestoreGameplay();
-        SceneManager.LoadScene(homeScene);
+        SceneManager.LoadScene(mapScene);
     }
 
     public void QuitGame()

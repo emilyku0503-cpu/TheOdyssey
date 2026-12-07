@@ -14,6 +14,9 @@ public class MapRevealLevel
     public string levelName;
     public string sceneName;
 
+    [Header("Cutscene Settings")]
+    public string cutsceneSceneName;
+
     [Header("Route Animation")]
     public VideoClip routeVideo;
     public GameObject completedRouteImage;
@@ -479,7 +482,23 @@ public class MapRevealManager : MonoBehaviour
         if (!unlocked)
             return;
 
-        string sceneName = levels[index].sceneName;
+        MapRevealLevel level = levels[index];
+
+        string sceneName = level.sceneName;
+
+        // Check if the preceding cutscene has been watched
+        if (!string.IsNullOrWhiteSpace(level.cutsceneSceneName))
+        {
+            string cutsceneKey =
+                "Odyssey_CutsceneWatched_" + level.cutsceneSceneName;
+
+            bool watched = PlayerPrefs.GetInt(cutsceneKey, 0) == 1;
+
+            if (!watched)
+            {
+                sceneName = level.cutsceneSceneName;
+            }
+        }
 
         if (string.IsNullOrWhiteSpace(sceneName) ||
             !Application.CanStreamedLevelBeLoaded(sceneName))
