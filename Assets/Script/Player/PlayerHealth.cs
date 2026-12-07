@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     public int maxHealth = 3;
-    public int currentHealth = 3;
+    public int currentHealth = 2;
 
     [SerializeField] private float damageCooldown = 2f;
     [SerializeField] private float blinkDuration = 1f;
@@ -45,7 +45,7 @@ public class PlayerHealth : MonoBehaviour
         renderers = GetComponentsInChildren<Renderer>();
         respawn = GetComponent<PlayerRespawn>();
 
-        currentHealth = maxHealth;
+        currentHealth = Mathf.Clamp(currentHealth, 1, maxHealth);
 
         if (!IsControlledPlayer())
             return;
